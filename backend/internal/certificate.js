@@ -707,7 +707,8 @@ const internalCertificate = {
 	 * @returns {Promise}
 	 */
 	writeCustomCert: async (certificate) => {
-		logger.info("Writing Custom Certificate:", certificate);
+		// Log the id only: certificate.meta holds the private key
+		logger.info(`Writing Custom Certificate #${certificate.id}`);
 
 		const dir = `/data/custom_ssl/npm-${certificate.id}`;
 
